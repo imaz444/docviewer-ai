@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocViewer AI: ask your documents</title>
+<meta name="description" content="A free Markdown reader and editor for Windows that can answer questions about your documents, with an AI model you choose.">
+<meta property="og:title" content="DocViewer AI"><meta property="og:description" content="A free Markdown reader and editor for Windows that can answer questions about your documents, with an AI model you choose.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ai">
+<div class="in">
+<header>
+  <nav aria-label="Page"><span class="brand"><img src="icon.png" alt="" width="30" height="30">DocViewer AI</span><a href="#what">What it does</a><a href="#install">Install</a><a href="https://imaz444.github.io/docviewer/">Version without AI</a></nav>
+  <h1>Read your documents, or ask them</h1>
+  <p class="lead">A Markdown reader with diagrams, tables and formulas, and a panel that answers questions about what you have open. You choose the AI model, and one can run on your own PC.</p>
+  <div class="get">
+    <a class="btn go" data-file="setup" href="https://github.com/imaz444/docviewer-ai/releases/latest">Download for Windows</a>
+    <a class="btn" data-file="portable" href="https://github.com/imaz444/docviewer-ai/releases/latest">Portable version</a>
+    <a class="btn" data-file="web" href="https://github.com/imaz444/docviewer-ai/releases/latest">Web version</a>
+  </div>
+  <p class="ver" id="ver">Newest version, from GitHub</p>
+  <img class="shot" src="read.webp" width="1280" height="800" alt="A document open in DocViewer AI, with its files on the left, a sequence diagram and an outline on the right">
+</header>
+<main>
+<section id="what"><h2>What it does</h2>
+<table><tbody><tr><th scope="row">Ask</th><td>About this document, or all the open ones</td></tr><tr><th scope="row">Explain and summarize</th><td>Diagrams, tables, selected text, and what changed between two versions</td></tr><tr><th scope="row">Study</th><td>Flashcards and quizzes made from a document, and reading aloud</td></tr><tr><th scope="row">Diagrams</th><td>Mermaid flowcharts, sequence, Gantt, class and other diagrams, with zoom</td></tr><tr><th scope="row">Tables, code and formulas</th><td>Column widths you can change, coloured code, and LaTeX formulas</td></tr><tr><th scope="row">PDF, Word and spreadsheets</th><td>They open in tabs beside your Markdown. PDF and Word files can be converted to Markdown</td></tr><tr><th scope="row">Write and preview</th><td>Read, edit, or see both side by side</td></tr><tr><th scope="row">Find anything</th><td>One search over all open folders, including the text in PDF and Word files</td></tr><tr><th scope="row">Notes and history</th><td>Sticky notes, and earlier versions of a document to compare and restore</td></tr></tbody></table>
+<img class="shot" src="ask.webp" width="1052" height="739" alt="The Ask panel beside a document, before a model is connected" loading="lazy">
+</section>
+<section id="model"><h2>Where the AI runs</h2>
+<p>Nothing is sent anywhere until you connect a model.</p>
+<table><tbody><tr><th scope="row">On your PC</th><td>A built-in model that the app downloads when you ask for it, or your own Ollama. Your documents stay on your PC</td></tr><tr><th scope="row">With an account you have</th><td>Claude Code or Codex, if installed, or your own key for Claude, OpenAI or OpenRouter. The text you ask about is sent to that company, and it may charge you</td></tr></tbody></table>
+<blockquote><p>AI answers can be wrong. Check what matters in the document itself.</p></blockquote></section>
+<section id="install"><h2>Install</h2>
+<ol><li>Download the Windows setup file and open it.</li>
+<li>Windows may say “Windows protected your PC”, because DocViewer AI is not signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>On the last page, choose whether to add it to “Open with” and the right-click menu.</li></ol>
+<p><b>Portable:</b> unzip it and open <code>DocViewer-AI.exe</code>. <b>Web version:</b> put the unzipped folder on any static web host. It can't watch files on disk or register with Windows.</p>
+<p>It needs 64-bit Windows 10 or 11. It has been tested on Windows 11.</p>
+</section>
+<section><h2>Which one do I want?</h2>
+<p>This one can use AI. If you never want that, get plain <a href="https://imaz444.github.io/docviewer/">DocViewer</a>.</p>
+<blockquote><p>Both can be installed on the same PC. Each keeps its own settings.</p></blockquote>
+</section>
+</main>
+<footer><p>Free to use, not open source: <a href="LICENSE.txt">licence</a>. Something wrong? <a href="https://github.com/imaz444/docviewer-ai/issues">Open an issue</a>. The font is JetBrains Mono, under its <a href="font-LICENSE.txt">own licence</a>.</p></footer>
+</div>
+<script>
+// Points the buttons at the newest files. Without an answer they open the release page instead.
+fetch('https://api.github.com/repos/imaz444/docviewer-ai/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(r => {
+  const home = 'https://github.com/imaz444/docviewer-ai/releases/download/';
+  for (const a of document.querySelectorAll('[data-file]')) {
+    const f = r.assets.find(x => x.name.includes('-' + a.dataset.file + '.'));
+    if (f && f.browser_download_url.startsWith(home)) a.href = f.browser_download_url;
+  }
+  document.getElementById('ver').textContent = 'Version ' + r.tag_name.replace(/^v/, '') + ', ' + new Date(r.published_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+}).catch(() => {});
+</script>
+</body>
+</html>
