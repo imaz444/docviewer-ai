@@ -1,0 +1,24 @@
+DocViewer AI licence
+
+Copyright (c) 2026 the maker of DocViewer AI. All rights reserved.
+
+DocViewer AI is free to use, but it is not open source.
+
+You may
+- install and use DocViewer AI on as many of your own devices as you like, at home and at work, at no cost;
+- share the link to DocViewer AI's official download page.
+
+Without written permission you may not
+- sell, rent or sublicense DocViewer AI, or publish copies of it somewhere else;
+- change DocViewer AI, or publish something made from it;
+- take DocViewer AI apart to get at its source code, except where the law allows this whatever a licence says;
+- use DocViewer AI's name or icon for another product.
+
+Parts made by others
+DocViewer AI contains programs made by others. They keep their own licences, and nothing here limits the rights those
+licences give you. They are listed in THIRD-PARTY-NOTICES.txt, which comes with
+every download.
+
+No warranty
+DocViewer AI is provided as it is, without any warranty. As far as the law allows, its maker is not
+liable for damage that comes from using it or from not being able to use it.
